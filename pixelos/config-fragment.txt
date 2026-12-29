@@ -3,10 +3,10 @@
 # NÃO substituir o defconfig inteiro: a base nova tem coisas que ele não tinha
 # (UNAME_OVERRIDE, MPTCP, NF_TABLES, BBR, CAKE, ZRAM_DEDUP...).
 
-# SukiSU-Ultra builtin + SUSFS (sem KPM, decisao 2026-12-29)
+# SukiSU-Ultra builtin SEM SUSFS e sem KPM, decisao 2026-12-29)
 CONFIG_KSU=y
 CONFIG_KPM=n
-CONFIG_KSU_SUSFS=y
+CONFIG_KSU_SUSFS=n
 
 # NetHunter wifi USB (módulos, insmod manual)
 CONFIG_MT7601U=m

@@ -14,15 +14,11 @@ i=t.rfind('endmenu'); p.write_text(t[:i]+'source "drivers/kernelsu/Kconfig"\n\n'
 PY
 grep -q kernelsu "$BASE/drivers/Makefile" || echo 'obj-$(CONFIG_KSU) += kernelsu/' >> "$BASE/drivers/Makefile"
 
-# SUSFS: arquivos novos + hooks (patch filtrado, sem reverter avancos da base)
-cp "$JJ/fs/susfs.c" "$BASE/fs/"
-cp "$JJ/include/linux/susfs.h" "$JJ/include/linux/susfs_def.h" "$BASE/include/linux/"
-grep -q susfs "$BASE/fs/Makefile" || python3 - "$BASE" <<'PY'
-import pathlib,sys
-p=pathlib.Path(sys.argv[1])/'fs/Makefile'; t=p.read_text()
-p.write_text(t.replace('obj-y +=','obj-$(CONFIG_KSU_SUSFS) += susfs.o\nobj-y +=',1))
-PY
-(cd "$BASE" && git apply "$HERE/susfs-hooks.patch")
+# SEM SUSFS (decisao do jj 2026-12-29: era o que mais causava reboot).
+# So os hooks manuais minimos do KSU (execve/faccessat/read/reboot/input),
+# re-guardados por CONFIG_KSU e sem logica susfs: ksu-hooks.patch.
+# Sem eles o SukiSU builtin nao dispara ksud/sucompat/supercall.
+(cd "$BASE" && git apply "$HERE/ksu-hooks.patch")
 
 # Touch ili9881x (game_mode+glove on, dead zone off)
 cp "$JJ/drivers/input/touchscreen/ilitek/ili9881x/ili9881x_spi.c" \
