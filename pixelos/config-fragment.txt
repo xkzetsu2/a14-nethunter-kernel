@@ -3,9 +3,9 @@
 # NÃO substituir o defconfig inteiro: a base nova tem coisas que ele não tinha
 # (UNAME_OVERRIDE, MPTCP, NF_TABLES, BBR, CAKE, ZRAM_DEDUP...).
 
-# SukiSU-Ultra builtin + KPM + SUSFS
+# SukiSU-Ultra builtin + SUSFS (sem KPM, decisao 2026-12-29)
 CONFIG_KSU=y
-CONFIG_KPM=y
+CONFIG_KPM=n
 CONFIG_KSU_SUSFS=y
 
 # NetHunter wifi USB (módulos, insmod manual)
@@ -48,3 +48,13 @@ CONFIG_FUNCTION_TRACER=y
 # CONFIG_CMDLINE dele: rodata=on, enforcing=1, elevator=mq-deadline (conferir vs base)
 # CONFIG_CPU_FREQ_GOV_USERSPACE=y / ONDEMAND=y
 # F2FS/SDFAT/NTFS debug=y (opcional, é debug)
+
+# Sem CAN (item removido 2026-12-29; base traz CONFIG_CAN=y)
+CONFIG_CAN=n
+
+# SELinux: enforcing no boot, mas com toggle via setenforce 0/1 no Termux
+# DEVELOP=y permite trocar; ALWAYS_ENFORCE=n destrava (base noavb traz =y);
+# ALWAYS_PERMISSIVE=n garante que nao sobe permissivo
+CONFIG_SECURITY_SELINUX_DEVELOP=y
+CONFIG_SECURITY_SELINUX_ALWAYS_ENFORCE=n
+CONFIG_SECURITY_SELINUX_ALWAYS_PERMISSIVE=n
