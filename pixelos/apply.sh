@@ -28,8 +28,8 @@ cp "$JJ/drivers/input/touchscreen/ilitek/ili9881x/ili9881x_spi.c" \
 PROFILE="$(tr -d ' \t\r\n' < "$HERE/profile.txt" 2>/dev/null || echo nenhum)"
 echo "perfil OC: $PROFILE"
 case "$PROFILE" in
-  cpu)  (cd "$BASE" && git apply "$HERE/oc-cpu.patch") ;;
-  tudo) (cd "$BASE" && git apply "$HERE/oc-tudo.patch")
+  cpu)  (cd "$BASE" && git apply "$HERE/oc-cpu.patch" "$HERE/oc-hacks-cpu.patch") ;;
+  tudo) (cd "$BASE" && git apply "$HERE/oc-tudo.patch" "$HERE/oc-hacks-cpu.patch" "$HERE/oc-hacks-gpu.patch")
         # tspfilter: descarta dedo fantasma do slot MT 9 (logica do daemon do jj)
         (cd "$BASE" && git apply "$HERE/tspfilter.patch") ;;
   nenhum|"") ;;
