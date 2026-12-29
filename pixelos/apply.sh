@@ -29,7 +29,9 @@ PROFILE="$(tr -d ' \t\r\n' < "$HERE/profile.txt" 2>/dev/null || echo nenhum)"
 echo "perfil OC: $PROFILE"
 case "$PROFILE" in
   cpu)  (cd "$BASE" && git apply "$HERE/oc-cpu.patch") ;;
-  tudo) (cd "$BASE" && git apply "$HERE/oc-tudo.patch") ;;
+  tudo) (cd "$BASE" && git apply "$HERE/oc-tudo.patch")
+        # tspfilter: descarta dedo fantasma do slot MT 9 (logica do daemon do jj)
+        (cd "$BASE" && git apply "$HERE/tspfilter.patch") ;;
   nenhum|"") ;;
   *) echo "profile.txt invalido: $PROFILE (use cpu|tudo|nenhum)" >&2; exit 1 ;;
 esac

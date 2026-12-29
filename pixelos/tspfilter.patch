@@ -1,0 +1,31 @@
+--- a/drivers/input/input.c	2026-12-29 15:37:33.318322730 +0000
++++ b/drivers/input/input.c	2026-12-29 15:37:33.357625633 +0000
+@@ -23,6 +23,7 @@
+ #include <linux/device.h>
+ #include <linux/mutex.h>
+ #include <linux/rcupdate.h>
++#include <linux/string.h>
+ #include "input-compat.h"
+ #include "input-poller.h"
+ 
+@@ -239,6 +240,20 @@
+ 
+ 	is_mt_event = input_is_mt_value(code);
+ 
++	/*
++	 * tspfilter (logica do daemon userspace do jj, a14_tune):
++	 * o painel do A14 reporta um dedo fantasma persistente no
++	 * slot MT 9, que quebra a navegacao por gestos apos a tela
++	 * de bloqueio. O daemon fazia EVIOCGRAB + clone uinput
++	 * descartando todo evento ABS_MT_* do slot 9; aqui o mesmo
++	 * descarte acontece na camada input, so para o touchscreen
++	 * (sec_touchscreen: ili9881x/novatek/focaltech), sem
++	 * latencia e sem tocar nos demais slots nem em EV_KEY/EV_SYN.
++	 */
++	if (is_mt_event && mt && mt->slot == 9 && dev->name &&
++	    !strcmp(dev->name, "sec_touchscreen"))
++		return INPUT_IGNORE_EVENT;
++
+ 	if (!is_mt_event) {
+ 		pold = &dev->absinfo[code].value;
+ 	} else if (mt) {
