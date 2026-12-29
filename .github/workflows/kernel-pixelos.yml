@@ -48,7 +48,7 @@ jobs:
 
       - name: Toolchain
         run: |
-          TC="$(dirname "$GITHUB_WORKSPACE")/clang-r450784d"
+          TC="$GITHUB_WORKSPACE/clang-r450784d"
           git clone --depth=1 https://gitlab.com/tejas101k/clang-r450784d.git "$TC"
           "$TC/bin/clang" --version
 
@@ -77,7 +77,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: kernel-${{ matrix.variant }}-extra-modules
-          path: dist-modules.tar.gz
+          path: kernel/dist-modules.tar.gz
           if-no-files-found: warn
 
       - name: Reunir saida
@@ -122,17 +122,17 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: kernel-${{ matrix.variant }}-kpm
-          path: dist-kpm/
+          path: kernel/dist-kpm/
           if-no-files-found: warn
 
       - uses: actions/upload-artifact@v4
         with:
           name: kernel-${{ matrix.variant }}
-          path: dist/
+          path: kernel/dist/
           if-no-files-found: error
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: log-${{ matrix.variant }}
-          path: build.log
+          path: kernel/build.log
