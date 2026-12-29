@@ -1,0 +1,50 @@
+# Fragmento de config do jj para aplicar sobre o defconfig da base no-oc-root
+# (extraído do bloco final do a14noavb_defconfig dele, 2026-11-20)
+# NÃO substituir o defconfig inteiro: a base nova tem coisas que ele não tinha
+# (UNAME_OVERRIDE, MPTCP, NF_TABLES, BBR, CAKE, ZRAM_DEDUP...).
+
+# SukiSU-Ultra builtin + KPM + SUSFS
+CONFIG_KSU=y
+CONFIG_KPM=y
+CONFIG_KSU_SUSFS=y
+
+# NetHunter wifi USB (módulos, insmod manual)
+CONFIG_MT7601U=m
+CONFIG_WLAN_VENDOR_MEDIATEK=y
+CONFIG_WLAN_VENDOR_ATH=y
+CONFIG_CARL9170=m
+CONFIG_RTL8187=m
+CONFIG_WLAN_VENDOR_RALINK=y
+CONFIG_RT2X00=m
+CONFIG_RT2800USB=m
+
+# Serial USB / Bluetooth USB
+CONFIG_USB_SERIAL_FTDI_SIO=m
+CONFIG_USB_SERIAL_CP210X=m
+CONFIG_USB_SERIAL_CH341=m
+CONFIG_BT_HCIBTUSB=m
+
+# Namespaces / containers
+CONFIG_USER_NS=y
+CONFIG_PID_NS=y
+CONFIG_CGROUP_PIDS=y
+
+# Filesystems
+CONFIG_BTRFS_FS=y
+CONFIG_XFS_FS=y
+
+# Tracers
+CONFIG_FUNCTION_GRAPH_TRACER=y
+CONFIG_DYNAMIC_FTRACE=y
+CONFIG_FUNCTION_TRACER=y
+
+# Diferenças intencionais no corpo do defconfig (revisar uma a uma na base nova):
+# CONFIG_SCHED_EMS=n            (base: =m; implica tirar ems.ko/xperf.ko do modules.load)
+# CONFIG_HID_PRIMAX=m           (+ hid-primax.ko no modules.load)
+# CONFIG_EXYNOS_CHIPID=y
+# CONFIG_EXYNOS_PERF desligado
+# CONFIG_SECURITY_SELINUX_ALWAYS_ENFORCE desligado
+# CONFIG_SCHEDSTATS=y
+# CONFIG_CMDLINE dele: rodata=on, enforcing=1, elevator=mq-deadline (conferir vs base)
+# CONFIG_CPU_FREQ_GOV_USERSPACE=y / ONDEMAND=y
+# F2FS/SDFAT/NTFS debug=y (opcional, é debug)
