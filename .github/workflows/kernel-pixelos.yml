@@ -1,6 +1,11 @@
-name: Kernel PixelOS SukiSU (SUSFS)
+name: Kernel PixelOS SukiSU
 
 on:
+  push:
+    branches: [pixelos-suki]
+    paths:
+      - "pixelos/**"
+      - ".github/workflows/kernel-pixelos.yml"
   workflow_dispatch:
     inputs:
       variant:
