@@ -24,9 +24,23 @@ grep -q kernelsu "$BASE/drivers/Makefile" || echo 'obj-$(CONFIG_KSU) += kernelsu
 cp "$JJ/drivers/input/touchscreen/ilitek/ili9881x/ili9881x_spi.c" \
    "$BASE/drivers/input/touchscreen/ilitek/ili9881x/ili9881x_spi.c"
 
+# Perfil de overclock: pixelos/profile.txt (cpu | tudo | nenhum)
+PROFILE="$(tr -d ' \t\r\n' < "$HERE/profile.txt" 2>/dev/null || echo nenhum)"
+echo "perfil OC: $PROFILE"
+case "$PROFILE" in
+  cpu)  (cd "$BASE" && git apply "$HERE/oc-cpu.patch") ;;
+  tudo) (cd "$BASE" && git apply "$HERE/oc-tudo.patch") ;;
+  nenhum|"") ;;
+  *) echo "profile.txt invalido: $PROFILE (use cpu|tudo|nenhum)" >&2; exit 1 ;;
+esac
+
 # Config fragment sobre o defconfig da base (nao sobrescreve a base)
 for d in a14noavb_defconfig a14noavbp_defconfig; do
   grep '^CONFIG_' "$HERE/config-fragment.txt" >> "$BASE/arch/arm64/configs/$d"
+  # Perfil tudo: KPM de volta (injecao KernelPatch no workflow)
+  if [ "$PROFILE" = "tudo" ]; then
+    sed -i 's/^CONFIG_KPM=n$/CONFIG_KPM=y/' "$BASE/arch/arm64/configs/$d"
+  fi
 done
 
 # Build: scripts da BASE (os_version/os_patch novos) + ajustes do jj
